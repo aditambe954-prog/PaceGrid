@@ -134,19 +134,24 @@ export function CompareView({
         </div>
       </div>
 
-      {/* 3-Slot Comparison Grid */}
-      <section aria-labelledby="compare-slots-heading">
-        <h2 id="compare-slots-heading" className="sr-only">
-          Active 3-Model Footwear Comparison Matrix
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {/* 3-Slot Comparison Grid (Horizontal snap-swipe on mobile, 3-col grid on desktop) */}
+      <section aria-labelledby="compare-slots-heading" className="space-y-2">
+        <div className="flex items-center justify-between">
+          <h2 id="compare-slots-heading" className="sr-only">
+            Active 3-Model Footwear Comparison Matrix
+          </h2>
+          <p className="text-[11px] text-zinc-400 md:hidden">
+            Swipe sideways to compare slots side-by-side →
+          </p>
+        </div>
+        <div className="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-4 md:gap-5 pb-2 md:pb-0 md:grid-cols-3">
           {[0, 1, 2].map((slotIdx) => {
             const shoe = selectedShoes[slotIdx];
             if (!shoe) {
               return (
                 <div
                   key={`empty-${slotIdx}`}
-                  className="rounded-2xl border border-dashed border-white/20 bg-[#111115]/60 p-8 flex flex-col items-center justify-center text-center min-h-[280px] gap-4"
+                  className="min-w-[82vw] sm:min-w-[340px] md:min-w-0 snap-center shrink-0 rounded-2xl border border-dashed border-white/20 bg-[#111115]/60 p-8 flex flex-col items-center justify-center text-center min-h-[280px] gap-4"
                 >
                   <div className="space-y-1">
                     <div className="text-sm font-semibold text-white">Slot 0{slotIdx + 1} Empty</div>
@@ -157,7 +162,7 @@ export function CompareView({
                   <button
                     type="button"
                     onClick={() => setPickerSlot(slotIdx)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#CCFF00] px-4 py-2.5 text-xs font-bold text-[#050505] min-h-[40px]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#CCFF00] px-4 py-2.5 text-xs font-bold text-[#050505] min-h-[44px]"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add Shoe</span>
@@ -173,7 +178,7 @@ export function CompareView({
             return (
               <article
                 key={shoe.id}
-                className="rounded-2xl border border-white/15 bg-[#111115] overflow-hidden flex flex-col justify-between"
+                className="min-w-[82vw] sm:min-w-[340px] md:min-w-0 snap-center shrink-0 rounded-2xl border border-white/15 bg-[#111115] overflow-hidden flex flex-col justify-between"
               >
                 {/* Top Visual & Remove / Swap */}
                 <div className="bg-[#17171D] p-5 space-y-3">
@@ -402,7 +407,7 @@ export function CompareView({
                   value={pickerQuery}
                   onChange={(e) => setPickerQuery(e.target.value)}
                   placeholder="Type brand, shoe name, or foam..."
-                  className="w-full rounded-lg border border-white/15 bg-[#18181E] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-[#CCFF00] focus:outline-none min-h-[42px]"
+                  className="w-full rounded-lg border border-white/15 bg-[#18181E] pl-9 pr-3 py-2 text-base sm:text-sm text-white placeholder:text-zinc-500 focus:border-[#CCFF00] focus:outline-none min-h-[44px]"
                 />
               </div>
               <select

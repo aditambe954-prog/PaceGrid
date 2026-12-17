@@ -57,34 +57,34 @@ export function SearchModal({
       role="dialog"
       aria-modal="true"
       aria-label="Predictive footwear search"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 px-4 pt-16 sm:pt-24 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end sm:items-start justify-center bg-black/80 p-0 sm:p-4 sm:pt-20 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#111115] overflow-hidden shadow-2xl">
-        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+      <div className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl border border-white/15 bg-[#111115] overflow-hidden shadow-2xl">
+        <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
           <Search className="w-5 h-5 text-[#CCFF00] shrink-0" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search brands, models, foams (ZoomX, GEL, NITRO, Under 2000)..."
+            placeholder="Search brands, models, foams (ZoomX, GEL, NITRO)..."
             aria-label="Search brands and shoes"
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+            className="flex-1 bg-transparent text-base sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none min-h-[40px]"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-2 text-zinc-400 hover:bg-white/10 hover:text-white min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-4 space-y-5">
+        <div className="max-h-[72dvh] sm:max-h-[65vh] overflow-y-auto p-4 space-y-5">
           {matchedBrands.length > 0 && (
             <div className="space-y-2">
               <div className="text-xs font-medium text-zinc-400 px-1">Matching Brands</div>
@@ -97,12 +97,16 @@ export function SearchModal({
                       onSelectBrand(b.id);
                       onClose();
                     }}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#18181E] px-3 py-2 text-left hover:border-[#CCFF00]/60 transition-colors"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#18181E] px-3 py-2.5 text-left hover:border-[#CCFF00]/60 transition-colors min-h-[56px]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={b.heroImage}
-                        alt={b.name}
+                        alt={`${b.name} footwear thumbnail`}
+                        width={56}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-10 w-14 rounded-md object-cover shrink-0 bg-[#111115]"
                       />
@@ -124,7 +128,7 @@ export function SearchModal({
             </div>
             {matchedShoes.length === 0 ? (
               <p className="px-1 py-4 text-xs text-zinc-400">
-                No models matched "{query}". Try searching "Running", "Asics", "Campus", or "Nubuck".
+                No models matched &quot;{query}&quot;. Try searching &quot;Running&quot;, &quot;Asics&quot;, &quot;Campus&quot;, or &quot;Nubuck&quot;.
               </p>
             ) : (
               <div className="space-y-1.5">
@@ -136,12 +140,16 @@ export function SearchModal({
                       onInspectShoe(shoe);
                       onClose();
                     }}
-                    className="w-full flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#18181E] px-3 py-2 text-left hover:border-[#CCFF00]/60 transition-colors"
+                    className="w-full flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#18181E] px-3 py-2.5 text-left hover:border-[#CCFF00]/60 transition-colors min-h-[56px]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={getBrandAccurateShoeImage(shoe)}
-                        alt={shoe.name}
+                        alt={`${BRAND_MAP[shoe.brandId].name} ${shoe.name}`}
+                        width={56}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-10 w-14 rounded-md object-cover shrink-0 bg-[#111115]"
                       />

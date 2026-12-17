@@ -112,8 +112,8 @@ export function BlogView({
             <img
               src={activeArticle.coverImage}
               alt={activeArticle.coverAlt}
-              width={960}
-              height={isWideCover ? 536 : 717}
+              width={isWideCover ? 960 : 800}
+              height={isWideCover ? 536 : 598}
               loading="eager"
               decoding="async"
               fetchPriority="high"
@@ -292,8 +292,8 @@ export function BlogView({
                   <img
                     src={art.coverImage}
                     alt={art.coverAlt}
-                    width={960}
-                    height={isWide ? 536 : 717}
+                    width={isWide ? 960 : 800}
+                    height={isWide ? 536 : 598}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -356,8 +356,8 @@ export function BlogView({
                   <img
                     src={article.coverImage}
                     alt={article.coverAlt}
-                    width={960}
-                    height={isWide ? 536 : 717}
+                    width={isWide ? 960 : 800}
+                    height={isWide ? 536 : 598}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"

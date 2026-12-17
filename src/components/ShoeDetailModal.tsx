@@ -48,12 +48,12 @@ export function ShoeDetailModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${shoe.name} details`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-4 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-4xl rounded-2xl border border-white/15 bg-[#111115] overflow-hidden max-h-[90vh] overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full max-w-4xl rounded-2xl border border-white/15 bg-[#111115] overflow-hidden max-h-[92dvh] overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
         {/* Left Visual Stage */}
         <div className="lg:col-span-6 bg-[#17171D] p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div className="flex items-center justify-between text-xs text-zinc-400">
@@ -135,7 +135,7 @@ export function ShoeDetailModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close product modal"
-                className="rounded-lg p-2 text-zinc-400 hover:bg-white/10 hover:text-white shrink-0"
+                className="rounded-lg p-2 text-zinc-400 hover:bg-white/10 hover:text-white shrink-0 min-h-[44px] min-w-[44px] inline-flex items-center justify-center"
               >
                 <X className="w-5 h-5" />
               </button>

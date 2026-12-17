@@ -15,6 +15,7 @@ import { CatalogView } from './components/CatalogView';
 import { CompareView } from './components/CompareView';
 import { GaitFinder } from './components/GaitFinder';
 import { BlogView } from './components/BlogView';
+import { NotFoundView } from './components/NotFoundView';
 import { SearchModal } from './components/SearchModal';
 import { ShoeDetailModal } from './components/ShoeDetailModal';
 
@@ -279,6 +280,15 @@ export default function App() {
             onSelectBrand={handleSelectBrand}
             onNavigateCatalog={() => navigateTo('catalog')}
             onNavigateGaitFinder={() => navigateTo('gait-finder')}
+          />
+        )}
+
+        {activeView === 'not-found' && (
+          <NotFoundView
+            attemptedPath={window.location.pathname}
+            onNavigate={navigateTo}
+            onSelectBrand={handleSelectBrand}
+            onOpenSearch={() => setSearchOpen(true)}
           />
         )}
       </div>

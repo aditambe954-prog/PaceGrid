@@ -119,7 +119,7 @@ export interface ShoeSKU {
   retailers: ShoeRetailers;
 }
 
-export type AppView = 'home' | 'brand' | 'catalog' | 'compare' | 'gait-finder' | 'blog';
+export type AppView = 'home' | 'brand' | 'catalog' | 'compare' | 'gait-finder' | 'blog' | 'not-found';
 
 export interface BlogSection {
   heading: string;

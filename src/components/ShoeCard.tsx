@@ -122,7 +122,7 @@ export function ShoeCard({
                 ? { backgroundColor: accentBg, color: accentText, borderColor: accentBg }
                 : { borderColor: borderCol, color: textPrimary }
             }
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors min-h-[40px] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CCFF00]"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors min-h-[44px] sm:min-h-[40px] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CCFF00]"
           >
             {isCompared ? <Check className="w-3.5 h-3.5" /> : <Scale className="w-3.5 h-3.5" />}
             <span>{isCompared ? 'Added' : 'Compare'}</span>
@@ -137,7 +137,7 @@ export function ShoeCard({
               backgroundColor: isLight ? '#0F172A' : 'rgba(255,255,255,0.08)',
               color: '#FFFFFF',
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-opacity min-h-[40px] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CCFF00]"
+            className="inline-flex items-center justify-center gap-1 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-opacity min-h-[44px] sm:min-h-[40px] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CCFF00]"
           >
             <span>Shop</span>
             <ArrowUpRight className="w-3.5 h-3.5" />

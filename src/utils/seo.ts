@@ -3,6 +3,9 @@ import { BLOG_ARTICLES } from '../data/blog';
 import { SHOES } from '../data/shoes';
 import { AppView, BrandId, CatalogFilters, ShoeCategory } from '../types/footwear';
 
+const DEFAULT_PUBLIC_ORIGIN =
+  'https://ais-pre-4khhqjts3gojajxzuc4adb-945783250296.asia-northeast1.run.app';
+
 export interface ParsedRoute {
   view: AppView;
   brandId: BrandId;
@@ -85,20 +88,38 @@ export function parseRouteFromLocation(pathname: string, search: string): Parsed
   }
 
   if (segments[0] === 'brands') {
-    const rawSlug = (segments[1] || 'nike').toLowerCase();
-    const matched = SLUG_TO_BRAND[rawSlug] || 'nike';
-    const canonicalPath = getBrandPath(matched);
-    const needsCanonicalReplace = normalized !== canonicalPath;
+    if (segments.length === 1) {
+      return {
+        view: 'brand',
+        brandId: 'nike',
+        articleId: null,
+        canonicalPath: '/brands/nike',
+        needsCanonicalReplace: true,
+      };
+    }
+    if (segments.length === 2) {
+      const rawSlug = segments[1].toLowerCase();
+      const matched = SLUG_TO_BRAND[rawSlug];
+      if (matched) {
+        const canonicalPath = getBrandPath(matched);
+        return {
+          view: 'brand',
+          brandId: matched,
+          articleId: null,
+          canonicalPath,
+          needsCanonicalReplace: normalized !== canonicalPath,
+        };
+      }
+    }
     return {
-      view: 'brand',
-      brandId: matched,
+      view: 'not-found',
+      brandId: 'nike',
       articleId: null,
-      canonicalPath,
-      needsCanonicalReplace,
+      canonicalPath: normalized,
     };
   }
 
-  if (segments[0] === 'catalog') {
+  if (segments[0] === 'catalog' && segments.length === 1) {
     const params = new URLSearchParams(search);
     const catParam = params.get('category')?.toLowerCase();
     const budgetParam = params.get('budget')?.toLowerCase();
@@ -132,7 +153,7 @@ export function parseRouteFromLocation(pathname: string, search: string): Parsed
     };
   }
 
-  if (segments[0] === 'compare') {
+  if (segments[0] === 'compare' && segments.length === 1) {
     return {
       view: 'compare',
       brandId: 'nike',
@@ -142,7 +163,7 @@ export function parseRouteFromLocation(pathname: string, search: string): Parsed
     };
   }
 
-  if (segments[0] === 'gait-finder') {
+  if (segments[0] === 'gait-finder' && segments.length === 1) {
     return {
       view: 'gait-finder',
       brandId: 'nike',
@@ -153,8 +174,17 @@ export function parseRouteFromLocation(pathname: string, search: string): Parsed
   }
 
   if (segments[0] === 'blog') {
-    const slug = segments[1];
-    if (slug) {
+    if (segments.length === 1) {
+      return {
+        view: 'blog',
+        brandId: 'nike',
+        articleId: null,
+        canonicalPath: '/blog',
+        needsCanonicalReplace: normalized !== '/blog',
+      };
+    }
+    if (segments.length === 2) {
+      const slug = segments[1].toLowerCase();
       const found = BLOG_ARTICLES.find((a) => a.slug === slug || a.id === slug);
       if (found) {
         return {
@@ -167,27 +197,26 @@ export function parseRouteFromLocation(pathname: string, search: string): Parsed
       }
     }
     return {
-      view: 'blog',
+      view: 'not-found',
       brandId: 'nike',
       articleId: null,
-      canonicalPath: '/blog',
-      needsCanonicalReplace: normalized !== '/blog',
+      canonicalPath: normalized,
     };
   }
 
-  // Fallback unknown routes cleanly to home
+  // Unknown path renders friendly 404 page
   return {
-    view: 'home',
+    view: 'not-found',
     brandId: 'nike',
     articleId: null,
-    canonicalPath: '/',
-    needsCanonicalReplace: normalized !== '/',
+    canonicalPath: normalized,
   };
 }
 
 interface PageMeta {
   title: string;
   description: string;
+  robots: string;
   ogType: 'website' | 'article';
   image: string;
   canonicalPath: string;
@@ -269,9 +298,31 @@ export function getPageMeta(
   view: AppView,
   brandId: BrandId,
   articleId: string | null,
-  origin: string
+  origin: string,
+  currentPathname = '/'
 ): PageMeta {
-  const safeOrigin = origin || 'https://pacegrid.in';
+  const safeOrigin = origin || DEFAULT_PUBLIC_ORIGIN;
+
+  if (view === 'not-found') {
+    const cleanPath = currentPathname.replace(/\/+$/, '') || '/404';
+    return {
+      title: 'Page Not Found (404) — Sports Shoes India | PaceGrid',
+      description:
+        'The page you requested could not be found on PaceGrid. Explore our 80-model Indian sports shoe catalog, 10 brand showcases, comparison tool, and guides.',
+      robots: 'noindex, follow',
+      ogType: 'website',
+      image: `${safeOrigin}/src/assets/images/nike-alphafly-volt-running-shoe.jpg`,
+      canonicalPath: cleanPath,
+      schema: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: '404 Page Not Found | PaceGrid',
+          url: `${safeOrigin}${cleanPath}`,
+        },
+      ],
+    };
+  }
 
   if (view === 'brand') {
     const brand = BRAND_MAP[brandId];
@@ -282,6 +333,7 @@ export function getPageMeta(
     return {
       title: seo.title,
       description: seo.description,
+      robots: 'index, follow',
       ogType: 'website',
       image: `${safeOrigin}${brand.heroImage}`,
       canonicalPath: path,
@@ -327,6 +379,7 @@ export function getPageMeta(
       title: 'Compare 80+ Sports Shoes in India by Price | PaceGrid',
       description:
         'Filter 80 sports shoes across 10 brands in India by running, gym, walking, UK size, ₹799–₹24,995 budget, and monsoon or summer road conditions.',
+      robots: 'index, follow',
       ogType: 'website',
       image: `${safeOrigin}/src/assets/images/asics-road-running-blue-shoe.jpg`,
       canonicalPath: '/catalog',
@@ -355,6 +408,7 @@ export function getPageMeta(
       title: 'Compare Sports Shoes Side-by-Side in India | PaceGrid',
       description:
         'Stack up to 3 sports shoes side-by-side on weight, heel drop, cushioning foam, monsoon traction, and live Amazon, Flipkart, and Myntra India prices.',
+      robots: 'index, follow',
       ogType: 'website',
       image: `${safeOrigin}/src/assets/images/puma-deviate-nitro-running-shoe.jpg`,
       canonicalPath: '/compare',
@@ -385,6 +439,7 @@ export function getPageMeta(
       title: 'Running Shoe & Gait Finder Quiz for India | PaceGrid',
       description:
         'Take our 60-second shoe finder quiz to match your foot arch, rupee budget, and Indian monsoon or summer roads to your top three sports shoe models.',
+      robots: 'index, follow',
       ogType: 'website',
       image: `${safeOrigin}/src/assets/images/asics-gel-kayano-running-shoe.jpg`,
       canonicalPath: '/gait-finder',
@@ -421,6 +476,7 @@ export function getPageMeta(
       return {
         title: seo.title,
         description: seo.description,
+        robots: 'index, follow',
         ogType: 'article',
         image: `${safeOrigin}${article.coverImage}`,
         canonicalPath: path,
@@ -465,6 +521,7 @@ export function getPageMeta(
       title: 'Indian Running & Footwear Buying Guides Blog | PaceGrid',
       description:
         'Read lab-tested footwear guides for India: carbon plates vs. superfoams, sub-₹2,000 Campus & Sparx reviews, and monsoon traction and flat-arch advice.',
+      robots: 'index, follow',
       ogType: 'website',
       image: `${safeOrigin}/src/assets/images/campus-air-capsule-running-shoe.jpg`,
       canonicalPath: '/blog',
@@ -488,11 +545,11 @@ export function getPageMeta(
     };
   }
 
-  // Home default
   return {
     title: 'Sports Shoes in India: Compare Top 10 Brands | PaceGrid',
     description:
       'Compare 80+ sports shoes from Nike, Adidas, Puma, Asics, Skechers, Campus, Sparx & Woodland in India. Filter by rupee price, gait, and monsoon grip.',
+    robots: 'index, follow',
     ogType: 'website',
     image: `${safeOrigin}/src/assets/images/nike-alphafly-volt-running-shoe.jpg`,
     canonicalPath: '/',
@@ -551,12 +608,12 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
 
 export function applyPageSEO(view: AppView, brandId: BrandId, articleId: string | null) {
   const origin = window.location.origin;
-  const meta = getPageMeta(view, brandId, articleId, origin);
+  const meta = getPageMeta(view, brandId, articleId, origin, window.location.pathname);
   const canonicalUrl = `${origin}${meta.canonicalPath}`;
 
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
-  setMetaTag('name', 'robots', 'index, follow');
+  setMetaTag('name', 'robots', meta.robots);
 
   setMetaTag('property', 'og:type', meta.ogType);
   setMetaTag('property', 'og:site_name', 'PaceGrid');

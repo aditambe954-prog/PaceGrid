@@ -66,8 +66,8 @@ const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
       '4D Guidance technology adapts dynamically as arches fatigue late in Tata Mumbai or Bengaluru marathon builds.',
     image: '/src/assets/images/asics-gel-kayano-running-shoe.jpg',
     alt: 'Asics GEL-KAYANO 31 stability running shoe engineered for marathon concrete support',
-    width: 960,
-    height: 717,
+    width: 800,
+    height: 598,
     priceLabel: '₹15,999',
   },
   {
@@ -80,8 +80,8 @@ const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
       'Ventilated Flexweave mesh and a structured TPU heel dome transition smoothly from squats to short sled sprints.',
     image: '/src/assets/images/reebok-crossfit-gym-training-shoe.jpg',
     alt: 'Reebok Nano X4 cross-training gym shoe built for heavy lifting and HIIT',
-    width: 960,
-    height: 717,
+    width: 800,
+    height: 598,
     priceLabel: '₹11,999',
   },
   {
@@ -94,8 +94,8 @@ const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
       'Oiled full-grain nubuck and rust-proof brass eyelets shield ankles across Sahyadri monsoon trails and Ladakh highways.',
     image: '/src/assets/images/woodland-olive-nubuck-trekking-boot.jpg',
     alt: 'Woodland olive oiled nubuck trekking boot with deep monsoon grip lugs',
-    width: 960,
-    height: 717,
+    width: 800,
+    height: 598,
     priceLabel: '₹4,795',
   },
 ];
@@ -183,7 +183,7 @@ export function BentoHome({
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="lg:col-span-8 relative rounded-2xl border border-white/10 bg-[#111115] overflow-hidden min-h-[440px] lg:min-h-[500px] flex flex-col justify-between"
+          className="lg:col-span-8 relative rounded-2xl border border-white/10 bg-[#111115] overflow-hidden min-h-[390px] sm:min-h-[440px] lg:min-h-[500px] flex flex-col justify-between"
         >
           <img
             src={activeSlide.image}
@@ -202,18 +202,18 @@ export function BentoHome({
           />
 
           {/* Top Bar inside Hero */}
-          <div className="relative z-10 flex items-center justify-between p-6 sm:p-8">
+          <div className="relative z-10 flex items-center justify-between p-5 sm:p-8 gap-2">
             <p className="text-xs font-medium tracking-wider uppercase text-[#CCFF00]">
               {activeSlide.kicker}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() =>
                   setSlideIdx((prev) => (prev - 1 + SPOTLIGHT_SLIDES.length) % SPOTLIGHT_SLIDES.length)
                 }
                 aria-label="Previous brand spotlight"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-black/50 text-white hover:bg-black/80 transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-black/50 text-white hover:bg-black/80 transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -221,7 +221,7 @@ export function BentoHome({
                 type="button"
                 onClick={() => setSlideIdx((prev) => (prev + 1) % SPOTLIGHT_SLIDES.length)}
                 aria-label="Next brand spotlight"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-black/50 text-white hover:bg-black/80 transition-colors"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-black/50 text-white hover:bg-black/80 transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -229,8 +229,8 @@ export function BentoHome({
           </div>
 
           {/* Bottom Content inside Hero */}
-          <div className="relative z-10 p-6 sm:p-8 space-y-5 max-w-2xl">
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[0.98]">
+          <div className="relative z-10 p-5 sm:p-8 space-y-4 sm:space-y-5 max-w-2xl">
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[0.98]">
               {activeSlide.headline}
             </h2>
             <p className="text-sm sm:text-base text-zinc-200 leading-relaxed max-w-xl">
@@ -489,8 +489,8 @@ export function BentoHome({
                   <img
                     src={brand.heroImage}
                     alt={`${brand.name} sports shoe showcase in India`}
-                    width={960}
-                    height={isWide ? 536 : 717}
+                    width={isWide ? 960 : 800}
+                    height={isWide ? 536 : 598}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -607,8 +607,8 @@ export function BentoHome({
                     <img
                       src={article.coverImage}
                       alt={article.coverAlt}
-                      width={960}
-                      height={isWide ? 536 : 717}
+                      width={isWide ? 960 : 800}
+                      height={isWide ? 536 : 598}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"

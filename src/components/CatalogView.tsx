@@ -139,7 +139,7 @@ export function CatalogView({
         className="rounded-2xl border border-white/10 bg-[#111115] p-5 space-y-4"
       >
         {/* Row 1: Category Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Category filter">
+        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-1.5 pb-1 sm:pb-0" role="group" aria-label="Category filter">
           {CATEGORIES.map((cat) => {
             const active = filters.category === cat;
             return (
@@ -147,7 +147,7 @@ export function CatalogView({
                 key={cat}
                 type="button"
                 onClick={() => onUpdateFilters({ ...filters, category: cat })}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors min-h-[38px] ${
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors min-h-[40px] ${
                   active
                     ? 'bg-[#CCFF00] text-[#050505]'
                     : 'bg-[#18181E] text-zinc-300 hover:text-white'
@@ -170,7 +170,7 @@ export function CatalogView({
               onChange={(e) => onUpdateFilters({ ...filters, cushioningQuery: e.target.value })}
               placeholder="Search model or foam (e.g. ZoomX, GEL, NITRO)"
               aria-label="Search model or cushioning foam"
-              className="w-full rounded-lg border border-white/10 bg-[#18181E] pl-9 pr-3 py-2 text-xs text-white placeholder:text-zinc-500 min-h-[40px] focus:border-[#CCFF00] focus:outline-none"
+              className="w-full rounded-lg border border-white/10 bg-[#18181E] pl-9 pr-3 py-2 text-base sm:text-xs text-white placeholder:text-zinc-500 min-h-[44px] sm:min-h-[40px] focus:border-[#CCFF00] focus:outline-none"
             />
           </div>
 

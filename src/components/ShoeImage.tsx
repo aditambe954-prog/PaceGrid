@@ -80,8 +80,8 @@ export function ShoeImage({
       <img
         src={src}
         alt={`${brand.name} ${shoe.name} ${shoe.category.toLowerCase()} shoe in ${shoe.colorway} colorway`}
-        width={960}
-        height={isWide ? 536 : 717}
+        width={isWide ? 960 : 800}
+        height={isWide ? 536 : 598}
         referrerPolicy="no-referrer"
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"

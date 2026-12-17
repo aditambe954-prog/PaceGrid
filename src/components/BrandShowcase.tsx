@@ -157,7 +157,7 @@ export function BrandShowcase({
                       ? { backgroundColor: theme.accentBg, color: theme.accentText }
                       : { color: theme.textMuted }
                   }
-                  className="rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors hover:opacity-90 min-h-[36px] inline-flex items-center"
+                  className="rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors hover:opacity-90 min-h-[40px] inline-flex items-center"
                 >
                   {b.name}
                 </a>
@@ -236,8 +236,8 @@ export function BrandShowcase({
             <img
               src={brand.heroImage}
               alt={`${brand.name} flagship sports shoe in India`}
-              width={960}
-              height={isWideHero ? 536 : 717}
+              width={isWideHero ? 960 : 800}
+              height={isWideHero ? 536 : 598}
               loading="eager"
               decoding="async"
               fetchPriority="high"
