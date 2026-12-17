@@ -1,0 +1,6 @@
+{
+  "name": "PaceGrid",
+  "description": "India's sports footwear showcase and comparison platform spanning Nike, Adidas, Puma, Reebok, Skechers, Asics, Campus, Red Tape, Sparx, and Woodland.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
